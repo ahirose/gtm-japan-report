@@ -7,3 +7,4 @@ segments.json
 items.json
 outputs/*
 !outputs/.gitkeep
+!outputs/*.md
