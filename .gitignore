@@ -5,3 +5,5 @@ __pycache__/
 .venv/
 segments.json
 items.json
+outputs/*
+!outputs/.gitkeep
