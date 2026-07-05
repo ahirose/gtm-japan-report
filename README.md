@@ -1,8 +1,15 @@
 # gtm-japan-report
 
 ソフトウェア製品の **日本市場向け GTM（Go-To-Market）戦略レポート** を、
-最新の一次調査に基づいて生成する再利用可能な [Claude Skill](https://docs.claude.com/) です。
+最新の一次調査に基づいて生成する再利用可能なスキルです。
 自社製品でも第三者の製品でも同じ手順で使え、宣伝ではなく「意思決定に使える中立的な材料」を作ることを目的としています。
+
+**Cursor** と **Claude** の両方で使えるよう、同じ参照資料・スクリプトを2か所に配置しています。
+
+| 環境 | スキルの場所 |
+|---|---|
+| **Cursor**（プロジェクトスキル） | `.cursor/skills/gtm-japan-report/` |
+| **Claude**（Skill） | リポジトリルートの `SKILL.md` と `references/` / `scripts/` |
 
 ## 対象範囲（スコープ）を3モードから選べる
 
@@ -33,18 +40,29 @@
 
 ```
 gtm-japan-report/
-├── SKILL.md                  # 手順書（本体・スコープ選択）
-├── references/
-│   ├── research-guide.md       # 4調査領域＋日本企業の購買行動ナレッジ
-│   ├── frameworks.md           # セグメント／優先順位／ポジショニング／KPI／スコープ別2軸適用／競合差別化5軸
-│   ├── report-template.md      # レポート章立て（スコープA用）
-│   ├── scope-vertical.md       # スコープB（特定業種）の差分と章立て
-│   └── scope-account.md        # スコープC（特定企業）の差分と章立て
-└── scripts/
-    └── prioritize.py           # 優先順位スコアリング補助（全スコープで流用可）
+├── .cursor/skills/gtm-japan-report/   # Cursor Agent Skill（本体）
+│   ├── SKILL.md
+│   ├── references/
+│   └── scripts/
+├── SKILL.md                           # Claude Skill（本体）
+├── references/                        # Claude 用（Cursor 版と同期）
+├── scripts/
+├── outputs/                           # レポート出力先（Cursor）
+└── README.md
 ```
 
 ## 使い方
+
+### Cursor で使う
+
+このリポジトリをワークスペースとして開くと、`.cursor/skills/gtm-japan-report/` がプロジェクトスキルとして自動認識されます。
+チャットで次のように依頼できます:
+
+- 「◯◯ の GTM を検討して」
+- 「◯◯業界向けの売り方」
+- 「◯◯社へのアカウントプラン」
+
+生成レポートは `outputs/` に日英2本で保存されます。
 
 ### Claude で Skill として使う
 `SKILL.md` を含むこのフォルダを Claude の Skill として登録すると、
