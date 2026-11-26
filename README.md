@@ -4,12 +4,13 @@
 最新の一次調査に基づいて生成する再利用可能なスキルです。
 自社製品でも第三者の製品でも同じ手順で使え、宣伝ではなく「意思決定に使える中立的な材料」を作ることを目的としています。
 
-**Cursor** と **Claude** の両方で使えるよう、同じ参照資料・スクリプトを2か所に配置しています。
+**Cursor** と **Claude** に加え、**ChatGPT / Codex** でも利用できます。既存の参照資料・スクリプトを共通の方法論として使い、ChatGPT / Codex 向けの実行ガイドを追加しています。
 
 | 環境 | スキルの場所 |
 |---|---|
 | **Cursor**（プロジェクトスキル） | `.cursor/skills/gtm-japan-report/` |
 | **Claude**（Skill） | リポジトリルートの `SKILL.md` と `references/` / `scripts/` |
+| **ChatGPT / Codex** | [`CHATGPT.md`](CHATGPT.md)（利用ガイド）と [`AGENTS.md`](AGENTS.md)（Codex向け入口）、ルートの `SKILL.md` と参照資料 |
 
 ## 対象範囲（スコープ）を3モードから選べる
 
@@ -44,6 +45,8 @@ gtm-japan-report/
 │   ├── SKILL.md
 │   ├── references/
 │   └── scripts/
+├── AGENTS.md                          # Codex向けリポジトリ指示
+├── CHATGPT.md                         # ChatGPT / Codex利用ガイド
 ├── SKILL.md                           # Claude Skill（本体）
 ├── references/                        # Claude 用（Cursor 版と同期）
 ├── scripts/
@@ -67,6 +70,20 @@ gtm-japan-report/
 ### Claude で Skill として使う
 `SKILL.md` を含むこのフォルダを Claude の Skill として登録すると、
 「◯◯ の GTM を検討して」「◯◯業界向けの売り方」「◯◯社へのアカウントプラン」などで呼び出せます。
+
+### ChatGPT / Codex で使う
+
+GitHubにアクセスできるChatGPT、またはこのリポジトリを開いたCodexで、例えば次のように依頼できます。
+
+```text
+https://github.com/ahirose/gtm-japan-report の CHATGPT.md、SKILL.md、
+必要な references/ を読み、その手順で製品名の日本市場向けGTMを検討してください。
+対象範囲：A（製品全体）
+日本語版・英語版のレポートをファイルで作成してください。
+```
+
+B（業種）・C（企業）の例、GitHub未接続時のファイル添付方法、Web検索・採点・ファイル保存の読み替えは [ChatGPT / Codex 利用ガイド](CHATGPT.md) を参照してください。
+リンクの提示だけでスキルがインストールされるわけではありません。
 
 ### 優先順位スコアリング（単体でも実行可）
 ```bash
